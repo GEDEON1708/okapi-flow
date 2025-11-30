@@ -1,0 +1,77 @@
+{
+  "name": "okapi-flow",
+  "version": "1.0.0",
+  "description": "E-commerce completo de moda masculina premium com Next.js 14",
+  "main": "next.config.mjs",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:migrate": "prisma migrate dev",
+    "db:reset": "prisma migrate reset",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/okapi-flow.git"
+  },
+  "keywords": [
+    "nextjs",
+    "typescript",
+    "ecommerce",
+    "tailwindcss",
+    "prisma",
+    "postgresql",
+    "mercadopago",
+    "moda-masculina",
+    "react",
+    "fullstack"
+  ],
+  "author": "Okapi Flow Team",
+  "license": "MIT",
+  "dependencies": {
+    "@auth/prisma-adapter": "^2.7.2",
+    "@headlessui/react": "^2.2.0",
+    "@prisma/client": "5.22.0",
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^2.4.3",
+    "framer-motion": "^11.11.17",
+    "lucide-react": "^0.451.0",
+    "mercadopago": "^2.0.15",
+    "next": "14.2.15",
+    "next-auth": "4.24.10",
+    "qrcode": "^1.5.4",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-hot-toast": "^2.4.1",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.15",
+    "postcss": "^8",
+    "prettier": "^3.3.3",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18.17.0",
+    "npm": ">=9.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

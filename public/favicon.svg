@@ -1,0 +1,35 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="32" height="32" rx="6" fill="url(#gradient)"/>
+  
+  <!-- Okapi Flow Logo -->
+  <g transform="translate(6, 6)">
+    <!-- Body Flow -->
+    <path d="M4 18 L6 14 L8 18 L7 16 L9 10 L11 16 L13 10 L14 16 L16 14 L15 18 L10 20 Z" fill="white" opacity="0.9"/>
+    
+    <!-- Head -->
+    <circle cx="10" cy="6" r="3" fill="white"/>
+    
+    <!-- Flowing lines -->
+    <path d="M7 6 Q10 3 13 6" stroke="white" stroke-width="0.5" fill="none"/>
+    
+    <!-- Eyes -->
+    <circle cx="9" cy="5.5" r="0.4" fill="#1e293b"/>
+    <circle cx="11" cy="5.5" r="0.4" fill="#1e293b"/>
+    
+    <!-- Flow accent -->
+    <path d="M2 8 Q10 4 18 8" stroke="url(#accentGradient)" stroke-width="1" fill="none" opacity="0.7"/>
+  </g>
+  
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a78bfa;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>
