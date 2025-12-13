@@ -1,0 +1,9 @@
+DATABASE_URL=postgresql://neondb_owner:npg_S7lfWO1NAizd@ep-young-shadow-a4kmldf0-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require
+
+NEXTAUTH_SECRET=okapi-flow-super-secret-key-authentication-2025-secure-gedeon
+
+NEXTAUTH_URL=https://okapi-flow-git-master-gedeon1708.vercel.app
+
+ENCRYPTION_KEY=okapi-flow-encryption-secure-key-data-protection-2025-gedeon
+
+MERCADO_PAGO_ACCESS_TOKEN=TEST-development-token-simulation-okapi-flow
