@@ -1,7 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import * as dotenv from 'dotenv';
 
-// Carregar variáveis de ambiente
 dotenv.config();
 
 const prisma = new PrismaClient();
@@ -14,7 +13,6 @@ async function main() {
   await prisma.order.deleteMany();
   await prisma.product.deleteMany();
 
-  // Categorias de produtos
   const categories = {
     camisetas: 'Camisetas Premium',
     polos: 'Polos',
@@ -25,279 +23,255 @@ async function main() {
     acessorios: 'Acessórios',
   };
 
-  const colors = ['Preto', 'Branco', 'Azul Marinho', 'Cinza', 'Verde Militar', 'Bege', 'Bordô'];
+  const colors = ['Preto', 'Branco', 'Azul Marinho', 'Cinza', 'Verde Militar', 'Bege', 'Bordo'];
   const sizes = ['P', 'M', 'G', 'GG'];
 
-  // Array para armazenar os produtos
   const products = [];
+  let idx = 0;
 
-  // 1. CAMISETAS PREMIUM (25 produtos)
-  const camisetasTypes = [
-    { name: 'Algodão Pima', material: 'Algodão Pima Peruano', basePrice: 89, premium: 129 },
-    { name: 'Algodão Egípcio', material: 'Algodão Egípcio', basePrice: 99, premium: 149 },
-    { name: 'Algodão Orgânico', material: 'Algodão Orgânico', basePrice: 79, premium: 119 },
-    { name: 'Tech Performance', material: 'Poliamida Tech', basePrice: 119, premium: 169 },
-    { name: 'Linho', material: 'Linho Europeu', basePrice: 109, premium: 159 },
-  ];
-
-  for (let i = 0; i < 25; i++) {
-    const type = camisetasTypes[i % camisetasTypes.length];
-    const colorIndex = i % colors.length;
-    const discount = i < 10 ? 30 : i < 15 ? 20 : 0;
-    const price = type.basePrice + (i % 2 === 0 ? 0 : 40);
-    const originalPrice = discount > 0 ? price / (1 - discount / 100) : price;
-
-    products.push({
-      name: `Camiseta ${type.name} ${colors[colorIndex]}`,
-      slug: `camiseta-${type.name.toLowerCase().replace(/ /g, '-')}-${colors[colorIndex].toLowerCase().replace(/ /g, '-')}-${i}`,
-      description: `Camiseta premium confeccionada em ${type.material}. Design minimalista e corte moderno, perfeita para o dia a dia. Toque macio e alta durabilidade. Sustentável e confortável.`,
-      price: Math.round(price),
-      originalPrice: Math.round(originalPrice),
-      images: [
-        `https://res.cloudinary.com/demo/image/upload/sample_${(i % 5) + 1}.jpg`,
-        `https://res.cloudinary.com/demo/image/upload/sample_${(i % 5) + 2}.jpg`,
-      ],
-      category: [categories.camisetas],
-      sizes,
-      colors: [colors[colorIndex]],
-      materials: [type.material],
-      discount,
-      featured: i < 5,
-      tags: ['Sustentável', 'Premium', 'Confortável'],
-      sku: `CAM-${String(i + 1).padStart(3, '0')}`,
-      weight: 0.2,
-    });
+  function getImages(type: string, color: string, id: number): string[] {
+    const images = [];
+    for (let i = 1; i <= 4; i++) {
+      images.push(`/images/products/${type}-${color}-${id}-${i}.jpg`);
+    }
+    return images;
   }
 
-  // 2. POLOS (15 produtos)
-  const polosTypes = [
-    { name: 'Linho', material: 'Linho', basePrice: 149 },
-    { name: 'Pima', material: 'Algodão Pima', basePrice: 129 },
-    { name: 'Performance', material: 'Poliamida Tech', basePrice: 139 },
+  // CAMISETAS (25)
+  const camisetas = [
+    { name: 'Algodão Pima', material: 'Algodão Pima', price: 119 },
+    { name: 'Algodão Egipcio', material: 'Algodão Egípcio', price: 139 },
+    { name: 'Algodão Organico', material: 'Algodão Orgânico', price: 109 },
+    { name: 'Tech Performance', material: 'Poliamida Tech', price: 149 },
+    { name: 'Linho', material: 'Linho', price: 129 },
   ];
 
-  for (let i = 0; i < 15; i++) {
-    const type = polosTypes[i % polosTypes.length];
-    const colorIndex = i % colors.length;
-    const discount = i < 5 ? 25 : 0;
-    const price = type.basePrice + (i % 3 === 0 ? 80 : 50);
-    const originalPrice = discount > 0 ? price / (1 - discount / 100) : price;
-
-    products.push({
-      name: `Polo ${type.name} ${colors[colorIndex]}`,
-      slug: `polo-${type.name.toLowerCase()}-${colors[colorIndex].toLowerCase().replace(/ /g, '-')}-${i}`,
-      description: `Polo elegante em ${type.material}. Gola estruturada e modelagem contemporânea. Ideal para ocasiões casuais e semi-formais. Respirável e sofisticado.`,
-      price: Math.round(price),
-      originalPrice: Math.round(originalPrice),
-      images: [
-        `https://res.cloudinary.com/demo/image/upload/polo_${(i % 4) + 1}.jpg`,
-        `https://res.cloudinary.com/demo/image/upload/polo_${(i % 4) + 2}.jpg`,
-      ],
-      category: [categories.polos],
-      sizes,
-      colors: [colors[colorIndex]],
-      materials: [type.material],
-      discount,
-      featured: i < 3,
-      tags: ['Elegante', 'Versátil', 'Premium'],
-      sku: `POL-${String(i + 1).padStart(3, '0')}`,
-      weight: 0.3,
-    });
+  for (let t = 0; t < camisetas.length; t++) {
+    for (let c = 0; c < 5; c++) {
+      const color = colors[(t + c) % colors.length];
+      products.push({
+        name: `Camiseta ${camisetas[t].name} ${color}`,
+        slug: `cam-${t}-${c}-${idx}`,
+        description: `Camiseta premium em ${camisetas[t].material}. Confortável e durável.`,
+        price: camisetas[t].price,
+        originalPrice: Math.round(camisetas[t].price * 1.4),
+        images: getImages('camiseta', `${t}-${c}`, idx),
+        category: [categories.camisetas],
+        sizes,
+        colors: colors.slice(0, 5),
+        materials: [camisetas[t].material],
+        discount: idx < 10 ? 30 : 0,
+        featured: idx < 5,
+        tags: ['Premium'],
+        sku: `CAM${idx}`,
+        weight: 0.2,
+      });
+      idx++;
+    }
   }
 
-  // 3. CAMISAS (20 produtos)
-  const camisasTypes = [
-    { name: 'Social Linho', material: 'Linho', basePrice: 299 },
-    { name: 'Casual Oxford', material: 'Algodão Oxford', basePrice: 199 },
-    { name: 'Floral Verão', material: 'Viscose', basePrice: 229 },
-    { name: 'Jeans', material: 'Jeans', basePrice: 189 },
+  // POLOS (15)
+  const polos = [
+    { name: 'Linho', material: 'Linho', price: 169 },
+    { name: 'Pima', material: 'Algodão Pima', price: 149 },
+    { name: 'Performance', material: 'Poliamida Tech', price: 159 },
   ];
 
-  for (let i = 0; i < 20; i++) {
-    const type = camisasTypes[i % camisasTypes.length];
-    const colorIndex = i % colors.length;
-    const discount = i < 8 ? 30 : i < 12 ? 15 : 0;
-    const price = type.basePrice + (i % 4 === 0 ? 200 : 150);
-    const originalPrice = discount > 0 ? price / (1 - discount / 100) : price;
-
-    products.push({
-      name: `Camisa ${type.name} ${colors[colorIndex]}`,
-      slug: `camisa-${type.name.toLowerCase().replace(/ /g, '-')}-${colors[colorIndex].toLowerCase().replace(/ /g, '-')}-${i}`,
-      description: `Camisa ${type.name} em ${type.material}. Costura reforçada e acabamento impecável. Perfeita para diversas ocasiões. Estilo e conforto garantidos.`,
-      price: Math.round(price),
-      originalPrice: Math.round(originalPrice),
-      images: [
-        `https://res.cloudinary.com/demo/image/upload/shirt_${(i % 6) + 1}.jpg`,
-        `https://res.cloudinary.com/demo/image/upload/shirt_${(i % 6) + 2}.jpg`,
-      ],
-      category: [categories.camisas],
-      sizes,
-      colors: [colors[colorIndex]],
-      materials: [type.material],
-      discount,
-      featured: i < 4,
-      tags: ['Sofisticada', 'Versátil', 'Premium'],
-      sku: `CMS-${String(i + 1).padStart(3, '0')}`,
-      weight: 0.35,
-    });
+  for (let t = 0; t < polos.length; t++) {
+    for (let c = 0; c < 5; c++) {
+      const color = colors[(t + c) % colors.length];
+      products.push({
+        name: `Polo ${polos[t].name} ${color}`,
+        slug: `polo-${t}-${c}-${idx}`,
+        description: `Polo elegante em ${polos[t].material}. Gola estruturada.`,
+        price: polos[t].price,
+        originalPrice: Math.round(polos[t].price * 1.35),
+        images: getImages('polo', `${t}-${c}`, idx),
+        category: [categories.polos],
+        sizes,
+        colors: colors.slice(0, 5),
+        materials: [polos[t].material],
+        discount: idx < 20 ? 25 : 0,
+        featured: false,
+        tags: ['Elegante'],
+        sku: `POL${idx}`,
+        weight: 0.3,
+      });
+      idx++;
+    }
   }
 
-  // 4. BERMUDAS (15 produtos)
-  const bermudasTypes = [
-    { name: 'Linho', material: 'Linho', basePrice: 159 },
-    { name: 'Chino', material: 'Algodão Chino', basePrice: 129 },
-    { name: 'Liocel', material: 'Liocel', basePrice: 169 },
+  // CAMISAS (15)
+  const camisas = [
+    { name: 'Social Linho', material: 'Linho', price: 299, cores: 4 },
+    { name: 'Casual Oxford', material: 'Algodão Oxford', price: 229, cores: 4 },
+    { name: 'Floral Verao', material: 'Viscose', price: 249, cores: 4 },
+    { name: 'Jeans', material: 'Jeans', price: 189, cores: 3 },
   ];
 
-  for (let i = 0; i < 15; i++) {
-    const type = bermudasTypes[i % bermudasTypes.length];
-    const colorIndex = i % colors.length;
-    const discount = i < 6 ? 25 : 0;
-    const price = type.basePrice + (i % 2 === 0 ? 100 : 90);
-    const originalPrice = discount > 0 ? price / (1 - discount / 100) : price;
-
-    products.push({
-      name: `Bermuda ${type.name} ${colors[colorIndex]}`,
-      slug: `bermuda-${type.name.toLowerCase()}-${colors[colorIndex].toLowerCase().replace(/ /g, '-')}-${i}`,
-      description: `Bermuda ${type.name} em ${type.material}. Ajuste perfeito e alta durabilidade. Bolsos funcionais e design moderno. Conforto para o verão.`,
-      price: Math.round(price),
-      originalPrice: Math.round(originalPrice),
-      images: [
-        `https://res.cloudinary.com/demo/image/upload/shorts_${(i % 4) + 1}.jpg`,
-        `https://res.cloudinary.com/demo/image/upload/shorts_${(i % 4) + 2}.jpg`,
-      ],
-      category: [categories.bermudas],
-      sizes,
-      colors: [colors[colorIndex]],
-      materials: [type.material],
-      discount,
-      featured: i < 3,
-      tags: ['Confortável', 'Casual', 'Verão'],
-      sku: `BER-${String(i + 1).padStart(3, '0')}`,
-      weight: 0.4,
-    });
+  for (let t = 0; t < camisas.length; t++) {
+    for (let c = 0; c < camisas[t].cores; c++) {
+      const color = colors[(t + c) % colors.length];
+      products.push({
+        name: `Camisa ${camisas[t].name} ${color}`,
+        slug: `camisa-${t}-${c}-${idx}`,
+        description: `Camisa ${camisas[t].name} em ${camisas[t].material}. Acabamento impecável.`,
+        price: camisas[t].price,
+        originalPrice: Math.round(camisas[t].price * 1.3),
+        images: getImages('camisa', `${t}-${c}`, idx),
+        category: [categories.camisas],
+        sizes,
+        colors: colors.slice(0, 4),
+        materials: [camisas[t].material],
+        discount: idx < 28 ? 30 : 0,
+        featured: false,
+        tags: ['Sofisticada'],
+        sku: `CMS${idx}`,
+        weight: 0.35,
+      });
+      idx++;
+    }
   }
 
-  // 5. CALÇAS (10 produtos)
-  const calcasTypes = [
-    { name: 'Social', material: 'Alfaiataria', basePrice: 199 },
-    { name: 'Jeans', material: 'Jeans Premium', basePrice: 179 },
-    { name: 'Linho', material: 'Linho', basePrice: 219 },
+  // BERMUDAS (12)
+  const bermudas = [
+    { name: 'Linho', material: 'Linho', price: 179 },
+    { name: 'Chino', material: 'Algodão Chino', price: 149 },
+    { name: 'Liocel', material: 'Liocel', price: 189 },
   ];
 
-  for (let i = 0; i < 10; i++) {
-    const type = calcasTypes[i % calcasTypes.length];
-    const colorIndex = i % colors.length;
-    const discount = i < 4 ? 20 : 0;
-    const price = type.basePrice + (i % 2 === 0 ? 160 : 120);
-    const originalPrice = discount > 0 ? price / (1 - discount / 100) : price;
-
-    products.push({
-      name: `Calça ${type.name} ${colors[colorIndex]}`,
-      slug: `calca-${type.name.toLowerCase()}-${colors[colorIndex].toLowerCase().replace(/ /g, '-')}-${i}`,
-      description: `Calça ${type.name} em ${type.material}. Modelagem ajustada e acabamento superior. Design contemporâneo e alta qualidade. Elegância e conforto.`,
-      price: Math.round(price),
-      originalPrice: Math.round(originalPrice),
-      images: [
-        `https://res.cloudinary.com/demo/image/upload/pants_${(i % 3) + 1}.jpg`,
-        `https://res.cloudinary.com/demo/image/upload/pants_${(i % 3) + 2}.jpg`,
-      ],
-      category: [categories.calcas],
-      sizes,
-      colors: [colors[colorIndex]],
-      materials: [type.material],
-      discount,
-      featured: i < 2,
-      tags: ['Elegante', 'Versátil', 'Premium'],
-      sku: `CAL-${String(i + 1).padStart(3, '0')}`,
-      weight: 0.6,
-    });
+  for (let t = 0; t < bermudas.length; t++) {
+    for (let c = 0; c < 4; c++) {
+      const color = colors[(t + c) % colors.length];
+      products.push({
+        name: `Bermuda ${bermudas[t].name} ${color}`,
+        slug: `bermuda-${t}-${c}-${idx}`,
+        description: `Bermuda ${bermudas[t].name} em ${bermudas[t].material}. Design moderno.`,
+        price: bermudas[t].price,
+        originalPrice: Math.round(bermudas[t].price * 1.28),
+        images: getImages('bermuda', `${t}-${c}`, idx),
+        category: [categories.bermudas],
+        sizes,
+        colors: colors.slice(0, 4),
+        materials: [bermudas[t].material],
+        discount: idx < 40 ? 25 : 0,
+        featured: false,
+        tags: ['Verão'],
+        sku: `BER${idx}`,
+        weight: 0.4,
+      });
+      idx++;
+    }
   }
 
-  // 6. CASACOS & BLAZERS (8 produtos)
-  const casacosTypes = [
-    { name: 'Blazer Casual', material: 'Linho Misto', basePrice: 399 },
-    { name: 'Jaqueta Jeans', material: 'Jeans', basePrice: 299 },
+  // CALÇAS (9)
+  const calcas = [
+    { name: 'Social', material: 'Alfaiataria', price: 259 },
+    { name: 'Jeans', material: 'Jeans Premium', price: 219 },
+    { name: 'Linho', material: 'Linho', price: 269 },
   ];
 
-  for (let i = 0; i < 8; i++) {
-    const type = casacosTypes[i % casacosTypes.length];
-    const colorIndex = i % colors.length;
-    const discount = i < 3 ? 25 : 0;
-    const price = type.basePrice + (i % 2 === 0 ? 300 : 200);
-    const originalPrice = discount > 0 ? price / (1 - discount / 100) : price;
-
-    products.push({
-      name: `${type.name} ${colors[colorIndex]}`,
-      slug: `${type.name.toLowerCase().replace(/ /g, '-')}-${colors[colorIndex].toLowerCase().replace(/ /g, '-')}-${i}`,
-      description: `${type.name} premium em ${type.material}. Forro interno e acabamento de alta qualidade. Design sofisticado e atemporal. Perfeito para ocasiões especiais.`,
-      price: Math.round(price),
-      originalPrice: Math.round(originalPrice),
-      images: [
-        `https://res.cloudinary.com/demo/image/upload/jacket_${(i % 3) + 1}.jpg`,
-        `https://res.cloudinary.com/demo/image/upload/jacket_${(i % 3) + 2}.jpg`,
-      ],
-      category: [categories.casacos],
-      sizes,
-      colors: [colors[colorIndex]],
-      materials: [type.material],
-      discount,
-      featured: i < 2,
-      tags: ['Sofisticado', 'Premium', 'Elegante'],
-      sku: `CAS-${String(i + 1).padStart(3, '0')}`,
-      weight: 0.8,
-    });
+  for (let t = 0; t < calcas.length; t++) {
+    for (let c = 0; c < 3; c++) {
+      const color = colors[(t + c) % colors.length];
+      products.push({
+        name: `Calça ${calcas[t].name} ${color}`,
+        slug: `calca-${t}-${c}-${idx}`,
+        description: `Calça ${calcas[t].name} em ${calcas[t].material}. Modelagem ajustada.`,
+        price: calcas[t].price,
+        originalPrice: Math.round(calcas[t].price * 1.35),
+        images: getImages('calca', `${t}-${c}`, idx),
+        category: [categories.calcas],
+        sizes,
+        colors: colors.slice(0, 3),
+        materials: [calcas[t].material],
+        discount: idx < 48 ? 20 : 0,
+        featured: false,
+        tags: ['Elegante'],
+        sku: `CAL${idx}`,
+        weight: 0.6,
+      });
+      idx++;
+    }
   }
 
-  // 7. ACESSÓRIOS (7 produtos)
+  // CASACOS (6)
+  const casacos = [
+    { name: 'Blazer Casual', material: 'Linho Misto', price: 499 },
+    { name: 'Jaqueta Jeans', material: 'Jeans', price: 399 },
+  ];
+
+  for (let t = 0; t < casacos.length; t++) {
+    for (let c = 0; c < 3; c++) {
+      const color = colors[(t + c) % colors.length];
+      products.push({
+        name: `${casacos[t].name} ${color}`,
+        slug: `casaco-${t}-${c}-${idx}`,
+        description: `${casacos[t].name} em ${casacos[t].material}. Design sofisticado.`,
+        price: casacos[t].price,
+        originalPrice: Math.round(casacos[t].price * 1.4),
+        images: getImages('casaco', `${t}-${c}`, idx),
+        category: [categories.casacos],
+        sizes,
+        colors: colors.slice(0, 3),
+        materials: [casacos[t].material],
+        discount: idx < 54 ? 25 : 0,
+        featured: false,
+        tags: ['Premium'],
+        sku: `CAS${idx}`,
+        weight: 0.8,
+      });
+      idx++;
+    }
+  }
+
+  // ACESSÓRIOS (7)
   const acessorios = [
-    { name: 'Cinto Couro Premium', price: 89, original: 159, discount: 20 },
-    { name: 'Cinto Couro Trançado', price: 99, original: 149, discount: 15 },
-    { name: 'Meias Premium Kit 3 Pares', price: 29, original: 59, discount: 30 },
-    { name: 'Meias Esportivas Kit 5 Pares', price: 39, original: 69, discount: 25 },
-    { name: 'Gravata Seda Premium', price: 79, original: 129, discount: 20 },
-    { name: 'Lenço Pocket Square', price: 49, original: 89, discount: 15 },
-    { name: 'Suspensório Premium', price: 69, original: 119, discount: 20 },
+    { name: 'Cinto Couro Premium', price: 89, original: 159 },
+    { name: 'Cinto Couro Trançado', price: 99, original: 149 },
+    { name: 'Meias Premium Kit 3 Pares', price: 29, original: 59 },
+    { name: 'Meias Esportivas Kit 5 Pares', price: 39, original: 69 },
+    { name: 'Gravata Seda Premium', price: 79, original: 129 },
+    { name: 'Lenço Pocket Square', price: 49, original: 89 },
+    { name: 'Suspensório Premium', price: 69, original: 119 },
   ];
 
-  acessorios.forEach((item, i) => {
+  for (let i = 0; i < acessorios.length; i++) {
     products.push({
-      name: item.name,
-      slug: item.name.toLowerCase().replace(/ /g, '-'),
-      description: `${item.name} de alta qualidade. Acabamento premium e design elegante. Complemento perfeito para seu visual.`,
-      price: item.price,
-      originalPrice: item.original,
+      name: acessorios[i].name,
+      slug: `acess-${i}`,
+      description: `${acessorios[i].name} de alta qualidade. Acabamento premium.`,
+      price: acessorios[i].price,
+      originalPrice: acessorios[i].original,
       images: [
-        `https://res.cloudinary.com/demo/image/upload/accessory_${(i % 3) + 1}.jpg`,
+        `/images/products/acessorio-${i}-1.jpg`,
+        `/images/products/acessorio-${i}-2.jpg`,
       ],
       category: [categories.acessorios],
       sizes: ['Único'],
       colors: ['Preto', 'Marrom'],
       materials: ['Couro Premium'],
-      discount: item.discount,
-      featured: i < 2,
-      tags: ['Acessório', 'Premium', 'Elegante'],
-      sku: `ACE-${String(i + 1).padStart(3, '0')}`,
+      discount: i < 3 ? 20 : 0,
+      featured: false,
+      tags: ['Acessório'],
+      sku: `ACE${i}`,
       weight: 0.15,
-    });
-  });
-
-  // Criar todos os produtos
-  console.log(`📦 Criando ${products.length} produtos...`);
-  
-  for (const product of products) {
-    await prisma.product.create({
-      data: product,
     });
   }
 
-  console.log('✅ Seed concluído com sucesso!');
-  console.log(`✨ ${products.length} produtos criados`);
+  console.log(`📦 Criando ${products.length} produtos...`);
+
+  for (const product of products) {
+    await prisma.product.create({ data: product });
+  }
+
+  console.log('✅ Seed completo!');
+  console.log(`✨ ${products.length} produtos criados com múltiplas cores`);
 }
 
 main()
   .catch((e) => {
-    console.error('❌ Erro ao executar seed:', e);
+    console.error('❌ Erro:', e);
     process.exit(1);
   })
   .finally(async () => {
