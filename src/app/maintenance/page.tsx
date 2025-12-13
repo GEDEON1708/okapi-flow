@@ -30,7 +30,6 @@ export default function MaintenancePage() {
     };
   }, []);
 
-  // Animated floating elements
   const FloatingElement = ({ delay, duration, children, className }: any) => (
     <motion.div
       className={`absolute ${className}`}
