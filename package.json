@@ -50,7 +50,7 @@
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.451.0",
     "mercadopago": "^2.0.15",
-    "next": "14.2.15",
+    "next": "14.2.35",
     "next-auth": "4.24.10",
     "qrcode": "^1.5.4",
     "react": "^18",
