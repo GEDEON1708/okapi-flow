@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Eye, Heart } from 'lucide-react';
 import { Product } from '@/types';
 import { formatPrice } from '@/lib/utils';
@@ -30,10 +29,7 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5 }}
+    <div
       className="group bg-white rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100 relative w-full"
     >
       <Link href={`/products/${product.slug}`}>
@@ -60,13 +56,11 @@ export function ProductCard({ product }: ProductCardProps) {
 
           {/* Hover Overlay */}
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-            <motion.div
-              initial={{ scale: 0 }}
-              whileHover={{ scale: 1.1 }}
+            <div
               className="bg-white text-gray-800 p-3 rounded-full hover:bg-accent hover:text-white transition-colors"
             >
               <Eye className="w-5 h-5" />
-            </motion.div>
+            </div>
           </div>
         </div>
 
@@ -123,6 +117,6 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
